@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Play } from "lucide-react";
+import VideoPlayer from "@/components/video-player";
 
 export default function AboutPage() {
   return (
@@ -16,7 +16,7 @@ export default function AboutPage() {
           <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
-        <div className="max-w-7xl mx-auto px-6 py-16 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 py-10 relative z-10">
           <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">
             ELEVATE YOUR BUSINESS
           </h1>
@@ -47,7 +47,7 @@ export default function AboutPage() {
       </section>
 
       {/* Features Section */}
-      <section className="w-full bg-white py-8">
+      <section className="w-full bg-white py-4">
         <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-6 auto-rows-min">
           <div className="group bg-white overflow-hidden hover:bg-[#00418d] transition-all duration-500 p-6 rounded-lg shadow-lg flex flex-col items-center text-center h-[250px] hover:h-[350px]">
             <Image
@@ -116,7 +116,7 @@ export default function AboutPage() {
       </section>
 
       {/* About Section */}
-      <section className="w-full bg-white py-12">
+      <section className="w-full bg-white py-6">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row gap-8 items-center">
             <div className="w-full md:w-1/2">
@@ -137,27 +137,27 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="w-full md:w-1/2 flex justify-center gap-4">
+                        <div className="w-full md:w-1/2 flex justify-center gap-4">
               <Image
                 src="/images/aboutpage/about_who_we_are-0.png"
                 alt="Team collaboration"
                 height={200}
                 width={100}
-                className="rounded-lg w-auto h-auto animate-float-delay-2"
+                className="rounded-lg w-auto h-auto max-h-64 object-contain animate-float-delay-2"
               />
               <Image
                 src="/images/aboutpage/about_who_we_are-1.png"
                 alt="Team collaboration"
                 height={200}
                 width={100}
-                className="rounded-lg w-auto h-auto animate-float-delay-1"
+                className="rounded-lg w-auto h-auto max-h-64 object-contain animate-float-delay-1"
               />
               <Image
                 src="/images/aboutpage/about_who_we_are-2.png"
                 alt="Team collaboration"
                 height={200}
                 width={100}
-                className="rounded-lg w-auto h-auto animate-float-delay-2"
+                className="rounded-lg w-auto h-auto max-h-64 object-contain animate-float-delay-2"
               />
             </div>
           </div>
@@ -165,7 +165,7 @@ export default function AboutPage() {
       </section>
 
       {/* CEO Section */}
-      <section className="w-full bg-white py-12">
+      <section className="w-full bg-white py-6">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row gap-8 items-start">
             <div className="w-full md:w-1/3">
@@ -205,26 +205,10 @@ export default function AboutPage() {
       </section>
 
       {/* Video Section */}
-      <section className="w-full bg-white py-12">
+      <section className="w-full bg-white py-6">
         <div className="max-w-7xl mx-auto px-6">
           <div className="relative">
-            <video
-              className="w-full h-auto rounded-lg"
-              controls
-              preload="none"
-              poster="/images/aboutpage/about_video.png"
-            >
-              <source
-                src="/images/aboutpage/about_video.mp4"
-                type="video/mp4"
-              />
-              Your browser does not support the video tag.
-            </video>
-            {/* <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-20 h-20 bg-[#00418d] rounded-full flex items-center justify-center cursor-pointer hover:bg-opacity-90 transition-all">
-                <Play className="w-10 h-10 text-white ml-1" />
-              </div>
-            </div> */}
+            <VideoPlayer src="/images/aboutpage/about_video.mp4" />
           </div>
         </div>
       </section>

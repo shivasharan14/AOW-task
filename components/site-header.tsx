@@ -27,14 +27,20 @@ export default function SiteHeader() {
           >
             <div className="relative flex items-center">
               <div className="w-auto h-10 flex items-center justify-start">
-                <Image
-                  src="/images/logo.png"
-                  alt="SkillKwiz Logo"
-                  width={100}
-                  height={30}
-                  className="w-auto h-auto max-h-12 object-contain"
-                  style={{ maxWidth: "100%" }}
-                />
+               <span className="flex items-center gap-2">
+                  <Image
+                    src="/images/logo.png"
+                    alt="SkillKwiz Logo"
+                    width={100}
+                    height={30}
+                    className="w-auto h-auto max-h-100 object-contain"
+                    style={{ maxWidth: "100%" }}
+                  />
+                   <span className="flex flex-col text-left leading-tight">
+        <span className="text-lg font-extrabold tracking-wide text-white">SkillKwiz</span>
+        <span className="text-[10px] text-blue-100">How much do you know?</span>
+      </span>
+      </span>
               </div>
             </div>
           </Link>
@@ -64,14 +70,22 @@ export default function SiteHeader() {
             >
               <div className="relative flex items-center">
                 <div className="w-auto h-10 flex items-center justify-start">
+                  <span className="flex items-center gap-2">
                   <Image
                     src="/images/logo.png"
                     alt="SkillKwiz Logo"
                     width={100}
                     height={30}
-                    className="w-auto h-auto max-h-12 object-contain"
+                    className="w-auto h-auto max-h-100 object-contain"
                     style={{ maxWidth: "100%" }}
                   />
+                   <span className="flex flex-col text-left leading-tight">
+        <span className="text-lg font-extrabold tracking-wide text-white">SkillKwiz</span>
+        <span className="text-[10px] text-blue-100">How much do you know?</span>
+      </span>
+      </span>
+      
+
                 </div>
               </div>
             </Link>

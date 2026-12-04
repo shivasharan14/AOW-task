@@ -11,12 +11,14 @@ const config: Config = {
   theme: {
     extend: {
       keyframes: {
+        'fade-in': { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-10px)' },
         },
       },
       animation: {
+        'fade-in': 'fade-in 0.9s ease-out both',
         float: 'float 4s ease-in-out infinite',
         'float-delay-1': 'float 4s ease-in-out infinite 1s',
         'float-delay-2': 'float 4s ease-in-out infinite 2s',
@@ -89,4 +91,3 @@ const config: Config = {
 }
 
 export default config
-

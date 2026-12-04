@@ -1,223 +1,123 @@
-import { Play } from "lucide-react"
+"use client";
+
+import { useState } from "react";
+import ThankYouModal from "@/components/thank-you-modal";
+
+// Light illustration (replaces the old "Skill Assessment Library" panel).
+function LightIllustration() {
+  return (
+    <svg viewBox="0 0 400 320" className="h-auto w-full max-w-sm" role="img" aria-label="Skill assessment illustration">
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#e8f3ff" />
+          <stop offset="1" stopColor="#fff4d6" />
+        </linearGradient>
+      </defs>
+      <rect width="400" height="320" rx="24" fill="url(#lg)" />
+      <rect x="110" y="60" width="180" height="200" rx="14" fill="#fff" stroke="#c3dfff" strokeWidth="3" />
+      <rect x="170" y="48" width="60" height="24" rx="8" fill="#00a8e8" />
+      <g stroke="#c3dfff" strokeWidth="6" strokeLinecap="round">
+        <line x1="135" y1="110" x2="265" y2="110" />
+        <line x1="135" y1="140" x2="235" y2="140" />
+        <line x1="135" y1="170" x2="250" y2="170" />
+      </g>
+      <circle cx="255" cy="215" r="28" fill="#f6c648" />
+      <path d="M241 215l10 10 18-20" stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="70" cy="80" r="14" fill="#f73e5d" opacity=".7" />
+      <circle cx="340" cy="260" r="18" fill="#00a8e8" opacity=".5" />
+      <circle cx="330" cy="70" r="10" fill="#f6c648" opacity=".8" />
+    </svg>
+  );
+}
+
+const inputClass =
+  "w-full bg-gray-200 text-gray-800 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-[#00a8e8]";
 
 export default function LoginSection() {
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [done, setDone] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setDone(true);
+  };
+
   return (
     <section className="py-16 bg-[#000c2a]">
       <div className="max-w-5xl mx-auto px-6">
         <div className="bg-white rounded-lg overflow-hidden shadow-xl flex flex-col md:flex-row">
-          {/* Left side - Skill Assessment Library */}
-          <div className="w-full md:w-1/2 p-8 relative">
-            <div className="flex flex-col h-full">
-              <div className="text-center mb-6">
-                <h2 className="text-4xl font-bold">
-                  <span className="text-[#f73e5d]">SKILL</span>
-                  <br />
-                  <span className="text-[#00a8e8]">ASSESSMENT</span>
-                  <br />
-                  <span className="text-[#f6c648]">LIBRARY</span>
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-3 gap-4 mb-6">
-                {/* Target icon */}
-                <div className="flex justify-center">
-                  <div className="w-16 h-16 relative">
-                    <div className="w-16 h-16 rounded-full border-2 border-[#f73e5d] flex items-center justify-center">
-                      <div className="w-12 h-12 rounded-full border-2 border-[#f73e5d] flex items-center justify-center">
-                        <div className="w-8 h-8 rounded-full border-2 border-[#f73e5d] flex items-center justify-center">
-                          <div className="w-2 h-2 bg-[#00a8e8] rounded-full"></div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="absolute top-3 right-0 w-4 h-1 bg-[#00a8e8] transform rotate-45"></div>
-                  </div>
-                </div>
-
-                {/* Chart icon */}
-                <div className="flex justify-center">
-                  <div className="w-16 h-16">
-                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path
-                        d="M18 20V10"
-                        stroke="#00a8e8"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M12 20V4"
-                        stroke="#00a8e8"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M6 20V14"
-                        stroke="#00a8e8"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                </div>
-
-                {/* Play button */}
-                <div className="flex justify-center">
-                  <div className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center cursor-pointer hover:bg-gray-300 transition-colors">
-                    <Play className="w-8 h-8 text-gray-700 ml-1" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-4 mt-auto">
-                {/* Magnifying glass */}
-                <div className="flex justify-center">
-                  <div className="w-16 h-16">
-                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path
-                        d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z"
-                        stroke="#00a8e8"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M21 21L16.65 16.65"
-                        stroke="#00a8e8"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                </div>
-
-                {/* Users icon */}
-                <div className="flex justify-center">
-                  <div className="w-16 h-16">
-                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path
-                        d="M17 21V19C17 16.7909 15.2091 15 13 15H5C2.79086 15 1 16.7909 1 19V21"
-                        stroke="#00a8e8"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M9 11C11.2091 11 13 9.20914 13 7C13 4.79086 11.2091 3 9 3C6.79086 3 5 4.79086 5 7C5 9.20914 6.79086 11 9 11Z"
-                        stroke="#00a8e8"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M23 21V19C22.9986 17.1771 21.765 15.5857 20 15.13"
-                        stroke="#00a8e8"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M16 3.13C17.7699 3.58317 19.0078 5.17799 19.0078 7.005C19.0078 8.83201 17.7699 10.4268 16 10.88"
-                        stroke="#00a8e8"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                </div>
-
-                {/* Chart/report icon */}
-                <div className="flex justify-center">
-                  <div className="w-16 h-16">
-                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path
-                        d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z"
-                        stroke="#f6c648"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M14 2V8H20"
-                        stroke="#f6c648"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M16 13H8"
-                        stroke="#f6c648"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M16 17H8"
-                        stroke="#f6c648"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M10 9H9H8"
-                        stroke="#f6c648"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </div>
+          {/* Left side - light image */}
+          <div className="w-full md:w-1/2 p-8 flex items-center justify-center bg-[#f4f9ff]">
+            <LightIllustration />
           </div>
 
-          {/* Right side - Login Form */}
+          {/* Right side - Login / Signup Form */}
           <div className="w-full md:w-1/2 bg-[#00418d] p-8 flex items-center">
             <div className="w-full">
-              <h2 className="text-xl font-bold text-white mb-6">Sign in to Skill Kwiz</h2>
+              {/* Sign In / Sign Up toggle */}
+              <div className="mb-6 flex gap-2 rounded-md bg-white/10 p-1 text-sm font-medium text-white">
+                {(["signin", "signup"] as const).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setMode(m)}
+                    className={`flex-1 rounded py-2 transition ${
+                      mode === m ? "bg-white text-[#00418d]" : "hover:bg-white/10"
+                    }`}
+                  >
+                    {m === "signin" ? "Sign In" : "Sign Up"}
+                  </button>
+                ))}
+              </div>
 
-              <form className="space-y-4">
+              <h2 className="text-xl font-bold text-white mb-6">
+                {mode === "signin" ? "Sign in to Skill Kwiz" : "Create your Skill Kwiz account"}
+              </h2>
+
+              <form className="space-y-4" onSubmit={handleSubmit}>
+                {mode === "signup" && (
+                  <div>
+                    <input type="text" placeholder="Full Name" required className={inputClass} />
+                  </div>
+                )}
+
                 <div>
-                  <input
-                    type="email"
-                    placeholder="Email"
-                    className="w-full bg-gray-200 text-gray-800 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-[#00a8e8]"
-                  />
+                  <input type="email" placeholder="Email" required className={inputClass} />
                 </div>
 
                 <div>
-                  <input
-                    type="password"
-                    placeholder="Password"
-                    className="w-full bg-gray-200 text-gray-800 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-[#00a8e8]"
-                  />
+                  <input type="password" placeholder="Password" required className={inputClass} />
                 </div>
 
-                <div className="flex items-center justify-between">
-                  <label className="flex items-center text-white">
-                    <input type="checkbox" className="h-4 w-4 mr-2" />
-                    Remember me
-                  </label>
-                  <a href="#" className="text-white hover:underline">
-                    Forget Password?
-                  </a>
-                </div>
+                {mode === "signup" && (
+                  <div>
+                    <input type="password" placeholder="Confirm Password" required className={inputClass} />
+                  </div>
+                )}
+
+                {mode === "signin" && (
+                  <div className="flex items-center justify-between">
+                    <label className="flex items-center text-white">
+                      <input type="checkbox" className="h-4 w-4 mr-2" />
+                      Remember me
+                    </label>
+                    <a href="#" className="text-white hover:underline">
+                      Forget Password?
+                    </a>
+                  </div>
+                )}
 
                 <button
                   type="submit"
                   className="w-full bg-[#f73e5d] text-white p-3 rounded-md font-medium hover:bg-opacity-90 transition-all"
                 >
-                  Sign In
+                  {mode === "signin" ? "Sign In" : "Sign Up"}
                 </button>
 
                 <div className="text-center text-white">
-                  <p className="mb-2">— Or Login with —</p>
+                  <p className="mb-2">— Or {mode === "signin" ? "Login" : "Sign up"} with —</p>
                   <div className="flex justify-center space-x-4">
-                    <button className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <button type="button" className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                           d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
@@ -226,7 +126,7 @@ export default function LoginSection() {
                         <path d="M17.2 10.8H12.8V7.2H11.2V10.8H6.8V12.4H11.2V16H12.8V12.4H17.2V10.8Z" fill="#DB4437" />
                       </svg>
                     </button>
-                    <button className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <button type="button" className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                           d="M17.0532 12.5282C17.0699 14.0268 17.6762 15.4512 18.7212 16.4962C18.7678 16.5428 18.7911 16.6077 18.7857 16.6733C18.5987 17.6267 18.2697 18.5467 17.8122 19.3992C17.4222 20.1372 16.5372 21.0792 15.6392 21.0852C14.8042 21.0912 14.5022 20.6142 13.5372 20.6142C12.5722 20.6142 12.2342 21.0672 11.4522 21.0912C10.6042 21.1152 9.63221 20.0702 9.23421 19.3362C8.0022 17.3882 7.0252 13.7852 8.3042 11.3582C8.9342 10.1522 10.1042 9.3882 11.3642 9.3642C12.1762 9.3402 12.9342 9.8702 13.4582 9.8702C13.9822 9.8702 14.9232 9.2342 15.9192 9.3402C16.7372 9.3882 17.4702 9.7782 17.9822 10.4022C17.9941 10.4156 18.0026 10.4319 18.0069 10.4496C18.0112 10.4673 18.0111 10.4857 18.0067 10.5033C17.7647 11.1953 17.0622 12.0073 17.0532 12.5282Z"
@@ -239,13 +139,33 @@ export default function LoginSection() {
                       </svg>
                     </button>
                   </div>
+                  <p className="mt-4 text-sm">
+                    {mode === "signin" ? "New here? " : "Already have an account? "}
+                    <button
+                      type="button"
+                      className="underline"
+                      onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
+                    >
+                      {mode === "signin" ? "Sign Up" : "Sign In"}
+                    </button>
+                  </p>
                 </div>
               </form>
             </div>
           </div>
         </div>
       </div>
-    </section>
-  )
-}
 
+      <ThankYouModal
+        open={done}
+        title="Thank You!"
+        message={
+          mode === "signup"
+            ? "Your account request has been received. Welcome to SkillKwiz!"
+            : "You have signed in successfully."
+        }
+        onClose={() => setDone(false)}
+      />
+    </section>
+  );
+}

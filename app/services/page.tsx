@@ -14,6 +14,7 @@ import SuccessMessage from "@/components/success-message";
 
 export default function ServicesPage() {
   // Authentication state
+  const [isSignUp, setIsSignUp] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userType, setUserType] = useState<"employer" | "employee" | null>(
     null
@@ -86,11 +87,19 @@ export default function ServicesPage() {
       <div className="relative z-10 pt-24">
         <div className="container mx-auto px-4 max-w-5xl">
           {!isLoggedIn ? (
-            // Login Form
-            <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-8 backdrop-blur-sm max-w-md mx-auto">
-              <LoginForm onLogin={handleLogin} />
-            </div>
-          ) : (
+  <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-8 backdrop-blur-sm max-w-md mx-auto">
+    {isSignUp ? (
+      <EmployeeRegistration
+        onNext={handleEmployeeRegistrationComplete}
+      />
+    ) : (
+      <LoginForm
+        onLogin={handleLogin}
+        onSignUp={() => setIsSignUp(true)}
+      />
+    )}
+  </div>
+) : (
             // Logged in content
             <>
               {/* Back button - only shown on assessment screen */}

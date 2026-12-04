@@ -7,9 +7,10 @@ import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 
 interface LoginFormProps {
   onLogin: (userType: "employer" | "employee") => void;
+  onSignUp: () => void;
 }
 
-export default function LoginForm({ onLogin }: LoginFormProps) {
+export default function LoginForm({ onLogin, onSignUp }: LoginFormProps)  {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [userType, setUserType] = useState<"employer" | "employee">("employee");
@@ -124,14 +125,19 @@ export default function LoginForm({ onLogin }: LoginFormProps) {
         </button>
 
         {/* Sign Up Link */}
-        <div className="text-center mt-4">
-          <p className="text-gray-300">
-            Don't have an account?{" "}
-            <a href="#" className="text-blue-400 hover:text-blue-300">
-              Sign Up
-            </a>
-          </p>
-        </div>
+        
+<div className="text-center mt-4">
+  <p className="text-gray-300">
+    Don't have an account?{" "}
+    <button
+      type="button"
+      onClick={onSignUp}
+      className="text-blue-400 hover:text-blue-300"
+    >
+      Sign Up
+    </button>
+  </p>
+</div>
       </form>
     </div>
   );

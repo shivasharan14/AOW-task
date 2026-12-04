@@ -13,7 +13,7 @@ export default function AuthenticateSkillsSection() {
                 alt="Professional working at night"
                 width={350}
                 height={500}
-                className="rounded-lg object-cover w-full h-full"
+                className="rounded-lg object-cover w-full h-full animate-float"
               />
             </div>
             <div className="absolute bottom-0 left-[10%] w-[80%] h-[80%] transform -rotate-6 hover:rotate-0 transition-transform duration-300">
@@ -22,7 +22,7 @@ export default function AuthenticateSkillsSection() {
                 alt="Professional in tech environment"
                 width={350}
                 height={500}
-                className="rounded-lg object-cover w-full h-full"
+                className="rounded-lg object-cover w-full h-full animate-float-delay-1"
               />
             </div>
           </div>
@@ -44,13 +44,13 @@ export default function AuthenticateSkillsSection() {
 
           {/* Right side stacked images */}
           <div className="relative w-full md:w-1/3 h-[400px] md:h-[500px]">
-            <div className="absolute top-0 right-0 w-[80%] h-[80%] transform rotate-9 hover:rotate-6 transition-transform duration-300 z-10">
+            <div className="absolute top-0 right-0 w-[80%] h-[80%] transform rotate-[9deg] hover:rotate-[6deg] transition-transform duration-300 z-10">
               <Image
                 src="/images/homepage/skills_3.png"
                 alt="Professional at workstation"
                 width={350}
                 height={500}
-                className="rounded-lg object-cover w-full h-full"
+                className="rounded-lg object-cover w-full h-full animate-float-delay-2"
               />
             </div>
             <div className="absolute bottom-0 right-[10%] w-[80%] h-[80%] transform rotate-6 hover:rotate-0 transition-transform duration-300">
@@ -59,7 +59,7 @@ export default function AuthenticateSkillsSection() {
                 alt="Business professional looking at digital interface"
                 width={350}
                 height={500}
-                className="rounded-lg object-cover w-full h-full"
+                className="rounded-lg object-cover w-full h-full animate-float-delay-1"
               />
             </div>
           </div>
